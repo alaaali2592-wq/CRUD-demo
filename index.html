@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center fs-2xl fg-primary my-6">Product management system</h1>
+        <div>
+  <div class="mb-3">
+    <label for="productName" class="form-label">Product name</label>
+    <input oninput="validateProduct(this)" type="text" class="form-control" id="productName">
+    <div class="alert theme-danger p-3 d-none" role="alert">
+    <small>Praduct name should starts with a capital letter!</small>
+    </div>
+  </div>
+  <div class="mb-3">
+    <label for="productPrice" class="form-label">Product price</label>
+    <input oninput="validateProduct(this)" type="number" class="form-control" id="productPrice">
+    <div class="alert theme-danger p-3 d-none" role="alert">
+    <small>The Price shouldn't be less than 1000 or more than 10000</small>
+    </div>
+  </div>
+  <div class="mb-3">
+    <label for="productCategory" class="form-label">Product category</label>
+    <input oninput="validateProduct(this)" type="text" class="form-control" id="productCategory">
+    <div class="alert theme-danger p-3 d-none" role="alert">
+    <small>The category should be tv, screen, device or elecrtronics !</small>
+    </div>
+  </div>
+  <div class="form-field">
+  <label for="productDes" class="form-label">Product description</label>
+  <textarea oninput="validateProduct(this)" class="form-control" id="productDes" style=" resize: none;"></textarea>
+  <div class="alert theme-danger p-3 d-none" role="alert">
+    <small>accept only any 10!</small>
+    </div>
+</div>
+  <div class="mb-3">
+    <label for="productImage" class="form-label">Product image</label>
+    <input oninput="validateProduct(this)" type="file" class="form-control" id="productImage">
+    <div class="alert theme-danger p-3 d-none" role="alert">
+    <small>.png or jpg only!</small>
+    </div>
+  </div>
+  <button type="submit" id="add" class="btn-solid theme-primary d-block ms-auto mt-5" onclick="addProduct()" disabled>Submit</button>
+ <button type="submit" id="Update" class="btn-solid theme-warning d-none ms-auto mt-5" onclick="updateProduct()">Update</button>
+</div>
+
+  <button class="btn-solid theme-danger mb-6" onclick="deleteAll()">Delete All</button>  
+
+  <div class="mb-3">
+    <input type="text" oninput="searchProduct(this.value)" class="form-control my-7" id="searchInput" placeholder="Search by product name">
+  </div>
+
+
+<table class="table table-hover">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">product image</th>
+      <th scope="col">Product name</th>
+      <th scope="col">Product price</th>
+      <th scope="col">Product category</th>
+      <th scope="col">Product description</th>
+      <th scope="col">Action</th>
+    </tr>
+  </thead>
+  <tbody id="tableid">
+
+    
+  </tbody>
+</table>
+    </div>
+   
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    <script src="js/index.js"></script>
+</body>
+</html>
